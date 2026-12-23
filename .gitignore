@@ -1,0 +1,29 @@
+# Gradle and build outputs
+.gradle/
+build/
+out/
+run/
+runs/
+
+# IDE and OS files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+local.properties
+secrets.properties
+secrets/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
