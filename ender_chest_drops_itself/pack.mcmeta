@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Ender chests drop themselves with any pickaxe - no Silk Touch needed",
+    "min_format": 101,
+    "max_format": 101
+  }
+}
