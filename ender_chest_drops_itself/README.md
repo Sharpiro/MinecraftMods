@@ -29,8 +29,8 @@ Install on the server for multiplayer or on the instance for single-player. No c
 
 ## Verification
 
-The packaged mod JAR was loaded on a real Fabric 26.1.2 dedicated server (Loader 0.20.1, Fabric API 0.155.5+26.1.2), without a standalone world datapack. In-game `/loot spawn … mine` tests returned one ender chest for all seven pickaxes and zero items for an iron axe and a stick. The original datapack also passed survival mining tests, including bare hand. Explosion behavior was not tested.
+The full Loom build passed on [GitHub Actions](https://github.com/Sharpiro/MinecraftMods/actions/runs/51643867044). The exact build artifact was downloaded, installed, and tested on a fresh Fabric 26.1.2 dedicated server (Loader 0.20.1, Fabric API 0.155.5+26.1.2), without a standalone world datapack.
 
-The resource JAR was built with Gradle's standard Java plugin and tested; the Loom build itself could not be run in the test environment because Gradle's external dependency downloads were blocked.
+All ten in-game `/loot spawn … mine` tests passed: one ender chest for each of the seven pickaxes, and no drops with an iron axe, stick, or empty hand. The original standalone datapack also passed actual survival mining tests. Explosion behavior was not tested.
 
 License: [GPLv3](LICENSE).
