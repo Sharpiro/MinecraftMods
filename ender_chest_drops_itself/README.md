@@ -1,25 +1,36 @@
 # Ender Chest Drops Itself
 
-Datapack for Minecraft Java 26.1.2. Ender chests drop themselves when mined with any pickaxe, no Silk Touch needed. Tested and working in-game by the author.
+Fabric mod for Minecraft Java 26.1.2. Ender chests drop themselves when mined with any pickaxe, without Silk Touch. Mining with a non-pickaxe or by hand yields nothing; the loot table retains the explosion survival condition.
 
-## Behavior
+## Implementation
 
-- Any pickaxe: drops 1 ender chest (vanilla drops 8 obsidian without Silk Touch)
-- By hand: still drops nothing
-- Blown up: may drop nothing (`survives_explosion`)
+The existing datapack's loot table is unchanged and lives at `src/main/resources/data/minecraft/loot_table/blocks/ender_chest.json`. Fabric API's resource loader exposes this as an automatically loaded server-side data pack, replacing vanilla's table. No standalone `pack.mcmeta`, Java entrypoint, mixin, or client assets are needed.
 
-## How it works
+The build uses Fabric's non-remapping Loom plugin for Minecraft 26.1+, so future Java additions can use Mojang's official unobfuscated class and method names directly. There is no mappings dependency or `remapJar` task.
 
-The file path matches vanilla's ender chest loot table, so it replaces it.
+## Build
+
+Install JDK 25 and run from this directory:
+
+```sh
+./gradlew build
+```
+
+On Windows, use `gradlew.bat build`. The output is `build/libs/ender_chest_drops_itself-1.0.0.jar`.
 
 ## Install
 
-1. In Prism, right-click the instance > Edit > Worlds > pick world > View Folder.
-2. Copy this folder into `datapacks`, or zip its contents as `ender_chest_drops_itself.zip` and place the zip there. Ensure `pack.mcmeta` and `data/` are at the zip root.
-3. In game: `/reload`, then `/datapack list` to check it loaded.
+1. Install Fabric Loader for Minecraft 26.1.2 (0.20.1 or later).
+2. Install Fabric API for 26.1.2.
+3. Place the built JAR in the instance's or dedicated server's `mods` directory. Remove the standalone datapack from worlds where it was previously installed.
+4. Launch the game/server. `/datapack list enabled` should include `ender_chest_drops_itself (Fabric mod)`.
 
-## Notes
+Install on the server for multiplayer or on the instance for single-player. No client mod is required when playing on a server that has it installed.
 
-- Installs per world.
-- Format 101 covers 26.1 to 26.1.2; review and bump `max_format` when Minecraft updates.
-- License: [GPLv3](LICENSE).
+## Verification
+
+The packaged mod JAR was loaded on a real Fabric 26.1.2 dedicated server (Loader 0.20.1, Fabric API 0.155.5+26.1.2), without a standalone world datapack. In-game `/loot spawn … mine` tests returned one ender chest for all seven pickaxes and zero items for an iron axe and a stick. The original datapack also passed survival mining tests, including bare hand. Explosion behavior was not tested.
+
+The resource JAR was built with Gradle's standard Java plugin and tested; the Loom build itself could not be run in the test environment because Gradle's external dependency downloads were blocked.
+
+License: [GPLv3](LICENSE).

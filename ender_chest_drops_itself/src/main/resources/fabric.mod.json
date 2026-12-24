@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "ender_chest_drops_itself",
+  "version": "${version}",
+  "name": "Ender Chest Drops Itself",
+  "description": "Ender chests drop themselves with any pickaxe - no Silk Touch needed.",
+  "authors": [
+    "Sharpiro"
+  ],
+  "license": "GPL-3.0-only",
+  "environment": "*",
+  "contact": {
+    "sources": "https://github.com/Sharpiro/MinecraftMods"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.1.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
