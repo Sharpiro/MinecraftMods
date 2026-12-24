@@ -1,0 +1,31 @@
+name: Verify ender chest Fabric mod
+
+on:
+  push:
+    branches: [feature/fabric-ender-chest]
+    paths:
+      - 'ender_chest_drops_itself/**'
+      - '.github/workflows/ender-chest-fabric.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ender_chest_drops_itself
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: ./gradlew --no-daemon build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ender-chest-fabric
+          path: ender_chest_drops_itself/build/libs/*.jar
+          if-no-files-found: error
