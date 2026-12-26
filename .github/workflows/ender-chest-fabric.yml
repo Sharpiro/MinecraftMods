@@ -20,6 +20,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      artifact_name: ${{ steps.mod_artifact.outputs.name }}
     defaults:
       run:
         working-directory: ender_chest_drops_itself
@@ -31,9 +33,20 @@ jobs:
           java-version: '25'
       - name: Build mod and test harness
         run: ./gradlew --no-daemon build smokeTestJar
+      - name: Get mod artifact name
+        id: mod_artifact
+        shell: bash
+        run: |
+          shopt -s nullglob
+          jars=(build/libs/*.jar)
+          if (( ${#jars[@]} != 1 )); then
+            echo "::error::Expected exactly one production JAR"
+            exit 1
+          fi
+          echo "name=$(basename "${jars[0]}" .jar)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v7
         with:
-          name: ender-chest-fabric
+          name: ${{ steps.mod_artifact.outputs.name }}
           path: ender_chest_drops_itself/build/libs/*.jar
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
@@ -76,7 +89,7 @@ jobs:
           java-version: '25'
       - uses: actions/download-artifact@v8
         with:
-          name: ender-chest-fabric
+          name: ${{ needs.build.outputs.artifact_name }}
           path: ender_chest_drops_itself/build/libs
       - uses: actions/download-artifact@v8
         with:
