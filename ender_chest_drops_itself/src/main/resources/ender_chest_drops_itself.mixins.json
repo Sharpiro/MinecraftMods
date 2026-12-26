@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.github.sharpiro.enderchest.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BundleContentsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
