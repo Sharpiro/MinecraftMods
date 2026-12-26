@@ -29,10 +29,20 @@ On Windows, use `gradlew.bat build`. The output is `build/libs/ender_chest_drops
 
 For single-player, install in the instance. For multiplayer, install on the client and server so the bundle restriction is consistent in both inventory UI and server logic.
 
-## Verification
+## Integration tests
 
-Version 1.0.0 passed the full Loom build on [GitHub Actions](https://github.com/Sharpiro/MinecraftMods/actions/runs/51643867044). The exact build artifact was downloaded, installed, and tested on a fresh Fabric 26.1.2 dedicated server (Loader 0.20.1, Fabric API 0.155.5+26.1.2), without a standalone world datapack.
+GitHub Actions builds the mod and a separate server-only smoke-test JAR, then starts a fresh loopback-only Fabric server with the actual production JAR. It checks:
 
-All ten in-game `/loot spawn … mine` tests passed: one ender chest for each of the seven pickaxes, and no drops with an iron axe, stick, or empty hand. The original standalone datapack also passed actual survival mining tests. Explosion behavior was not tested.
+- Both bundle insertion paths reject Ender Chests (single and stacked), preserve shulker restrictions, and allow ordinary items.
+- The bundled loot table loads, all seven pickaxes drop exactly one Ender Chest, and an axe, stick, or empty hand drops nothing.
+
+To run locally with JDK 25 and Python 3:
+
+```sh
+./gradlew build smokeTestJar
+python3 tests/run_smoke_tests.py
+```
+
+The runner downloads the official Fabric server launcher and API, accepts the Minecraft server EULA for its disposable test instance, and deletes that instance on exit. It does not touch existing worlds. The smoke-test JAR is excluded from the published artifact. Graphical client and explosion behavior are not tested.
 
 License: [GPLv3](LICENSE).

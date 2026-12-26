@@ -26,3 +26,18 @@ processResources {
 jar {
     from('LICENSE')
 }
+
+// Compile the server-only smoke test against the same dependencies as the mod.
+// Keep its JAR out of build/libs so it cannot be shipped with the mod.
+sourceSets {
+    smokeTest {
+        compileClasspath += sourceSets.main.compileClasspath
+    }
+}
+
+tasks.register('smokeTestJar', Jar) {
+    dependsOn tasks.named('smokeTestClasses')
+    from sourceSets.smokeTest.output
+    archiveFileName = 'smoke-test.jar'
+    destinationDirectory = layout.buildDirectory.dir('integration-tests')
+}

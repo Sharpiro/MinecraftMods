@@ -29,7 +29,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - run: ./gradlew --no-daemon build
+      - name: Build mod and test harness
+        run: ./gradlew --no-daemon build smokeTestJar
+      - name: Test the built JAR on Fabric
+        run: python3 tests/run_smoke_tests.py
       - uses: actions/upload-artifact@v4
         with:
           name: ender-chest-fabric
