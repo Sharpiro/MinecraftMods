@@ -1,5 +1,6 @@
 """Exercise the production mod JAR on a disposable, loopback-only Fabric server."""
 
+import os
 import pathlib
 import queue
 import shutil
@@ -16,9 +17,9 @@ PROPERTIES = {
     if "=" in line and not line.lstrip().startswith("#")
     for key, value in [line.split("=", 1)]
 }
-MC = PROPERTIES["minecraft_version"]
+MC = os.environ.get("MC_VERSION", PROPERTIES["minecraft_version"])
 LOADER = PROPERTIES["loader_version"]
-API = PROPERTIES["fabric_api_version"]
+API = os.environ.get("FABRIC_API_VERSION", PROPERTIES["fabric_api_version"])
 MOD = PROPERTIES["mod_version"]
 INSTALLER = "2.0.1"
 PICKAXES = ("wooden", "stone", "copper", "iron", "golden", "diamond", "netherite")
@@ -31,6 +32,7 @@ def download(url, path):
 
 def verify():
     with tempfile.TemporaryDirectory(prefix="ender-chest-smoke-") as directory:
+        print(f"Testing Minecraft {MC} / Fabric API {API}", flush=True)
         runtime = pathlib.Path(directory)
         mods = runtime / "mods"
         mods.mkdir()
