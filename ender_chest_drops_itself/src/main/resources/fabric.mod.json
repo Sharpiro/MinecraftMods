@@ -3,7 +3,7 @@
   "id": "ender_chest_drops_itself",
   "version": "${version}",
   "name": "Ender Chest Drops Itself",
-  "description": "Ender chests drop themselves with any pickaxe - no Silk Touch needed.",
+  "description": "Ender chests drop themselves with any pickaxe, without Silk Touch, and cannot be placed in bundles.",
   "authors": [
     "Sharpiro"
   ],
@@ -17,5 +17,8 @@
     "minecraft": "26.1.2",
     "java": ">=25",
     "fabric-api": "*"
-  }
+  },
+  "mixins": [
+    "ender_chest_drops_itself.mixins.json"
+  ]
 }
