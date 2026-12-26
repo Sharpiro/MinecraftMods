@@ -2,7 +2,13 @@ name: Verify ender chest Fabric mod
 
 on:
   push:
-    branches: [feature/fabric-ender-chest]
+    branches: [main]
+    paths:
+      - 'ender_chest_drops_itself/**'
+      - '.github/workflows/ender-chest-fabric.yml'
+
+  pull_request:
+    branches: [main]
     paths:
       - 'ender_chest_drops_itself/**'
       - '.github/workflows/ender-chest-fabric.yml'
