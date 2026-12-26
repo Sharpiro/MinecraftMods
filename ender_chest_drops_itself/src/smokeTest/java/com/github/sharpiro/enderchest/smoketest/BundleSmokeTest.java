@@ -4,6 +4,8 @@ import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.Slot;
@@ -25,7 +27,15 @@ public final class BundleSmokeTest implements ModInitializer {
             verify(Items.ENDER_CHEST, 1, false, player);
             verify(Items.ENDER_CHEST, 64, false, player);
             verify(Items.SHULKER_BOX, 1, false, player);
-            verifyLegacyColoredShulker(player);
+            // Colored items retain their registry IDs across versions even
+            // though Minecraft 26.2 replaced individual Java constants.
+            Item redShulker = BuiltInRegistries.ITEM.getValue(
+                Identifier.withDefaultNamespace("red_shulker_box")
+            );
+            if (redShulker == Items.AIR) {
+                throw new AssertionError("Red shulker box is not registered");
+            }
+            verify(redShulker, 1, false, player);
             verify(Items.STONE, 64, true, player);
             verify(Items.CHEST, 1, true, player);
             verify(Items.BUNDLE, 1, true, player);
@@ -70,19 +80,6 @@ public final class BundleSmokeTest implements ModInitializer {
             return new BundleContents.Mutable(BundleContents.EMPTY);
         } catch (ReflectiveOperationException e) {
             throw new AssertionError("Could not construct an empty bundle", e);
-        }
-    }
-
-    // 26.2 consolidated colored shulker items. The common shulker item above
-    // covers the newer versions; also check a distinct colored item on 26.1.
-    private static void verifyLegacyColoredShulker(ServerPlayer player) {
-        try {
-            Item red = (Item) Items.class.getField("RED_SHULKER_BOX").get(null);
-            verify(red, 1, false, player);
-        } catch (NoSuchFieldException newer) {
-            // No separate red shulker-box item on this version.
-        } catch (ReflectiveOperationException e) {
-            throw new AssertionError("Could not access red shulker box", e);
         }
     }
 
