@@ -1,10 +1,15 @@
 # Ender Chest Drops Itself
 
-Fabric mod for Minecraft Java 26.1.2. Ender chests drop themselves when mined with any pickaxe, without Silk Touch. Mining with a non-pickaxe or by hand yields nothing; the loot table retains the explosion survival condition. Ender chests cannot be inserted into bundles, like shulker boxes.
+Fabric mod for Minecraft Java 26.1.2.
+
+## Gameplay changes
+
+- Ender chests drop themselves with any pickaxe, no Silk Touch required.
+- Ender chests cannot be placed in bundles, like shulker boxes.
 
 ## Implementation
 
-The existing datapack's loot table is unchanged and lives at `src/main/resources/data/minecraft/loot_table/blocks/ender_chest.json`. Fabric API's resource loader exposes this as an automatically loaded server-side data pack, replacing vanilla's table. No standalone `pack.mcmeta`, Java entrypoint, or client assets are needed.
+The existing datapack's loot table is unchanged and lives at `src/main/resources/data/minecraft/loot_table/blocks/ender_chest.json`. Fabric API's resource loader exposes this as an automatically loaded server-side data pack, replacing vanilla's table. Mining by hand or with non-pickaxes still drops nothing; the explosion survival condition is preserved. No standalone `pack.mcmeta`, Java entrypoint, or client assets are needed.
 
 One mixin adds an Ender Chest check to Mojang's `BundleContents.canItemBeInBundle` predicate, which already enforces the vanilla shulker-box restriction. All other bundle and container behavior is unchanged. Remove any Ender Chests already stored in bundles before upgrading.
 
