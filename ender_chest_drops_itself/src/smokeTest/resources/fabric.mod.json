@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "ender_chest_smoke_test",
+  "version": "1.0.0",
+  "name": "Ender Chest integration test",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.github.sharpiro.enderchest.smoketest.BundleSmokeTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": "*",
+    "fabric-api": "*",
+    "ender_chest_drops_itself": "*"
+  }
+}
