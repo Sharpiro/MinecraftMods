@@ -1,0 +1,19 @@
+{
+  "pack": {
+    "description": "Ender Chest Drops Itself",
+    "min_format": [
+      101,
+      1
+    ],
+    "max_format": 129
+  },
+  "overlays": {
+    "entries": [
+      {
+        "directory": "overlay_26_3",
+        "min_format": 121,
+        "max_format": 129
+      }
+    ]
+  }
+}
