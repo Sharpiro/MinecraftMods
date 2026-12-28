@@ -7,7 +7,7 @@ Quality-of-life and gameplay enhancements for Minecraft Java 26.1–26.4.1 (Fabr
 - Assign **Store Held Item** under Controls > Key Binds > Sharphancements (unbound by default). Move the selected hotbar stack into the first empty main-inventory slot. Empty hand and full inventory are no-ops.
 - **Blast resistance:** cobblestone and cobbled deepslate: 3; stone, clay, deepslate, blackstone, nether and end stone bricks (including mossy, cracked and chiseled brick variants), deepslate tiles and chiseled deepslate: 9; iron blocks: 12.
 
-Blast resistance changes apply to full building blocks, not stairs, slabs or walls. Other blocks and mining speed retain vanilla behavior. Actual explosion reach varies with distance, randomness and intervening blocks.
+Blast resistance changes apply to the listed building blocks and their matching stairs, slabs and walls. Other blocks and mining speed retain vanilla behavior. Actual explosion reach varies with distance, randomness and intervening blocks.
 
 ## Build and install
 
