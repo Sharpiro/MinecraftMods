@@ -25,6 +25,7 @@ public class HotbarTransferTest implements FabricClientGameTest {
         });
         try (var world = context.worldBuilder().create()) {
             var server = world.getServer();
+            server.runOnServer(s -> BlastResistanceChecks.verify(s.overworld()));
             server.runCommand("gamemode survival @p");
             server.runCommand("clear @p");
             server.runCommand("item replace entity @p hotbar.2 with minecraft:diamond 17");
