@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Items;
@@ -12,6 +13,16 @@ import net.minecraft.world.item.Items;
 public class HotbarTransferTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
+        context.runOnClient(client -> {
+            var binding = java.util.Arrays.stream(client.options.keyMappings)
+                    .filter(key -> key.getName().equals("key.sharphancements.store_item"))
+                    .findFirst().orElseThrow();
+            if (!binding.isUnbound()) {
+                throw new AssertionError("Store Held Item must default to unbound");
+            }
+            binding.setKey(InputConstants.getKey("key.keyboard.g"));
+            KeyMapping.resetMapping();
+        });
         try (var world = context.worldBuilder().create()) {
             var server = world.getServer();
             server.runCommand("gamemode survival @p");

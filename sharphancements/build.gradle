@@ -9,6 +9,7 @@ dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 }
 
 java {
@@ -35,4 +36,20 @@ fabricApi {
         enableClientGameTests = true
         eula = true
     }
+}
+
+tasks.register('gametestJar', Jar) {
+    dependsOn tasks.named('gametestClasses')
+    from sourceSets.gametest.output
+    archiveFileName = 'sharphancements-test.jar'
+    destinationDirectory = layout.buildDirectory.dir('integration-tests')
+}
+
+// Use the exact production JAR downloaded from the build job, not a local rebuild.
+tasks.register('runCompatibilityTest', net.fabricmc.loom.task.prod.ClientProductionRunTask) {
+    mods.setFrom(fileTree('build/compatibility-mods') { include '*.jar' },
+            tasks.named('gametestJar'), configurations.productionRuntimeMods)
+    runDir = layout.buildDirectory.dir('run/compatibility')
+    jvmArgs.add('-Dfabric.client.gametest')
+    useXVFB = true
 }

@@ -15,7 +15,7 @@ public class SharphancementsClient implements ClientModInitializer {
     public void onInitializeClient() {
         var category = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("sharphancements", "general"));
         var storeItem = KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.sharphancements.store_item", InputConstants.KEY_G, category));
+                new KeyMapping("key.sharphancements.store_item", InputConstants.UNKNOWN.getValue(), category));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (storeItem.consumeClick()) {
