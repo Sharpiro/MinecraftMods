@@ -8,7 +8,7 @@
     "Sharpiro"
   ],
   "license": "GPL-3.0-only",
-  "environment": "client",
+  "environment": "*",
   "contact": {
     "sources": "https://github.com/Sharpiro/MinecraftMods"
   },
@@ -22,5 +22,8 @@
     "minecraft": ">=26.1 <=26.4.1",
     "java": ">=25",
     "fabric-api": "*"
-  }
+  },
+  "mixins": [
+    "sharphancements.mixins.json"
+  ]
 }

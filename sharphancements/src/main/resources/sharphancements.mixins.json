@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.github.sharpiro.sharphancements.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BlockResistanceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
